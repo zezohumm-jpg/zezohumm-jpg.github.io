@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d26">
+<title>خطة الفاينل</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0a20;--card:#1a1433cc;--card2:#241c48;--tx:#f4f0ff;--mut:#a79fc8;--line:#352a63;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--acc:#a78bfa;--gold:#ffd76a}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+html{background:var(--bg)}
+body{min-height:100vh;padding:calc(10px + env(safe-area-inset-top)) 12px calc(90px + env(safe-area-inset-bottom));background:radial-gradient(1200px 600px at 85% -10%,#3b1f7a55,transparent 60%),radial-gradient(900px 500px at -10% 30%,#0e6b5a33,transparent 60%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 12px;transition:transform .12s,background .2s}
+button:active{transform:scale(.96)}
+input,select,textarea{background:#0b0820;border:1px solid var(--line);border-radius:9px;padding:7px 8px;min-width:0}
+a{color:#b3c3ff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.back{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+h1{font-size:24px;margin:12px 0 2px;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px;line-height:1.7}
+.card{background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 10px 30px #0006}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;display:flex;gap:4px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0e0a20e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs button{flex:1;max-width:170px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mut);padding:6px 2px}
+.tabs button b{font-size:20px;line-height:1}
+.tabs button.on{color:var(--tx);background:#a78bfa22}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(135deg,#2a1b5ecc,#122a3acc)}
+.hero .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#ffffff0d;border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:22px}.stat small{color:var(--mut);font-size:11.5px}
+.flame{display:inline-block}.flame.on{animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.15) rotate(-4deg)}}
+.msg{grid-column:1/-1;margin:0;font-size:14px;line-height:1.7}
+.ring{display:block}.ring text{fill:var(--tx);font-weight:800}
+.ring .tr{stroke:#ffffff14}.ring .pg{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.cd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:620px){.cd{grid-template-columns:repeat(4,1fr)}}
+.cdi{background:#ffffff0a;border-radius:14px;padding:10px;border-inline-start:4px solid var(--c)}
+.cdi b{font-size:22px}.cdi small{display:block;color:var(--mut);font-size:12px}
+.warn{background:#3a2a10;border:1px solid #7a5a14;color:#fde68a;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px;line-height:1.7}
+.good{background:#0f3a2b;border:1px solid #1d7a58;color:#a7f3d0;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:13px}
+.task{display:flex;align-items:center;gap:10px;padding:11px 8px;border-radius:14px;margin:6px 0;background:#ffffff08;border:1px solid transparent;transition:background .3s,opacity .3s}
+.task:hover{border-color:var(--line)}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);background:transparent;padding:0;display:grid;place-items:center;font-size:16px;font-weight:900;color:#0d0a1c}
+.ck.on{background:var(--c)}
+.ck[disabled]{opacity:.85;cursor:default}
+.task.dn .t b{text-decoration:line-through;opacity:.55}
+.task.pop .ck{animation:pop .5s cubic-bezier(.2,1.6,.3,1)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.task .t{flex:1;font-size:14px;line-height:1.5;min-width:0}.task .t small{color:var(--mut);font-size:11.5px;display:block}
+.task .h{color:var(--mut);font-size:12px;white-space:nowrap}
+.go{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:#c9d6ff;white-space:nowrap}
+.auto{font-size:11px;color:var(--ok)}
+.scope{margin-top:6px;font-size:12px;line-height:1.7;padding:6px 8px;border-radius:10px;background:#ffffff08}.scope b{font-size:12px;margin-inline-end:6px}.scope small{display:block;color:var(--mut)}
+.scope.ok{background:#0f3a2b66}.scope.part{background:#3a2a1066}.scope.none{background:#4a141466;border:1px solid #7a2a2a}
+.ex-sum{opacity:.75}.ex-sum .go{font-size:11px}.ssum{margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);opacity:.8}.ssrc{display:inline-block;font-size:10.5px;padding:0 6px;margin:1px 3px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.scopecard ul{margin:4px 0 8px;padding-inline-start:18px;font-size:13px;line-height:1.9}.scopecard h3{font-size:14px;margin:10px 0 2px}
+.stag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-end:6px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);vertical-align:1px}
+.task{border-inline-start:3px solid var(--c)}
+.ex2{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.ex2 .go{font-size:11.5px;padding:3px 8px;background:#ffffff08}
+.subj{border-inline-start:5px solid var(--c)}
+.shead{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.shead .nm{flex:1}.shead .nm b{font-size:16px;color:var(--c)}.shead .nm small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.caret{color:var(--mut);transition:transform .2s}.open .caret{transform:rotate(-90deg)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.tools button,.chips button{font-size:12.5px;padding:6px 10px}
+.chips{display:flex;gap:6px;margin:6px 0}.chips button.on{background:var(--c,var(--acc));color:#0d0a1c;border-color:transparent;font-weight:700}
+.arch{opacity:.75}
+.it{display:grid;grid-template-columns:1fr 64px auto;gap:6px;align-items:center;margin:6px 0}
+.it .tt{width:100%}.it input[type=number]{width:64px}
+.sm{padding:4px 8px;font-size:12px}.ic{padding:4px 7px;font-size:13px}
+.big{width:100%;padding:12px;font-size:15px}
+.mut{color:var(--mut)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row label{font-size:13px;color:var(--mut)}
+.mood{display:flex;gap:8px;flex-wrap:wrap}.mood button{flex:1;min-width:110px}
+.meter{height:10px;border-radius:6px;background:#0b0820;border:1px solid var(--line);overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;transition:width .6s}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,52px));gap:6px;justify-content:start}
+.hc{aspect-ratio:1;border-radius:7px;background:#ffffff0d;display:grid;place-items:center;font-size:10.5px;color:#fff9;position:relative}
+.hc.l1{background:#34d39940}.hc.l2{background:#34d39980}.hc.l3{background:#34d399c0;color:#06231a}.hc.l4{background:#34d399;color:#06231a;font-weight:800}
+.hc.td{outline:2px solid var(--gold)}.hc.ex::after{content:'🎯';position:absolute;top:-6px;inset-inline-end:-4px;font-size:11px}
+.hc.fut{opacity:.45}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.bd{display:flex;align-items:center;gap:6px;background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px}
+.bd.lock{opacity:.35;filter:grayscale(1)}
+.tl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0b0820aa}
+.tlg{display:grid;min-width:max-content}
+.cell{height:40px;display:flex;align-items:center;justify-content:center;font-size:12px;border-inline-start:1px solid #2a2150;border-bottom:1px solid #2a2150;position:relative}
+.cell.lab{position:sticky;inset-inline-start:0;z-index:2;background:var(--card2);justify-content:flex-start;padding:0 8px;font-size:12px;min-width:96px;border-inline-start:0;gap:6px}
+.cell.hd{height:54px;flex-direction:column;cursor:pointer;line-height:1.2}
+.cell.hd.we{background:#241a47}.cell.hd.td{outline:2px solid var(--acc);outline-offset:-2px}.cell.hd.sel{background:#3b2a78}
+.cell.past{opacity:.55}
+.chip{min-width:34px;padding:3px 6px;border-radius:8px;font-weight:700;color:#0d0a1c}
+.ex{position:absolute;top:1px;font-size:11px}
+.bar{width:26px;height:30px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}.bar i{display:block;width:100%}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin:8px 0}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
+textarea{width:100%;min-height:90px;direction:ltr;font-size:12px}
+.toast{position:fixed;inset-inline:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#251c48f2;border:1px solid var(--acc);border-radius:16px;padding:10px 12px;box-shadow:0 12px 30px #000a;animation:up .3s cubic-bezier(.2,.9,.3,1.2)}
+.toast span{flex:1;font-size:14px}.toast.cele{border-color:var(--gold);background:linear-gradient(135deg,#4a3410f2,#251c48f2)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="top"><a class="back" href="/?menu=1">القائمة الرئيسية</a></div>
+<h1>🎯 خطة الفاينل</h1>
+<p class="sub">خطتك المرنة: علّم اللي خلصته، والباقي يتوزع لحاله على الأيام الجاية. تقدمك في الموقع يتعلّم هنا بنفسه.</p>
+<div id="view"></div>
+</div>
+<nav class="tabs" id="tabs" aria-label="أقسام الخطة"></nav>
+<div id="toast" aria-live="polite"></div>
+<script type="module">
+import { defaultPlan, EXAM_NOTES, THEMES, SUBJECTS, SUBJ_NAME } from '/shared/plan-data.js';
+import { effCap, autoPace, plan, advice, pressure, pastHours, rawCap, streamHours, isDone, manualToday, mergeSaved, dayMood, range, add, dow, r1, todayKey, activeView, streamPct, overallPct, doneDays, streak, newMilestones } from '/shared/plan-core.js';
+import { appDone, setAppDone } from '/shared/plan-link.js';
+import { scopeOf, SCOPE_LEVELS, SCOPE_TIPS, SCOPE_SRC, SCOPE_SUMS } from '/shared/plan-scope.js';
+import { adviceFor, ADVICE_PAIRS } from '/shared/study-advice.js';
+import { TAHDEED, sumState, byWeight } from '/study/data/tahdeed.js';
+import { TOPICS as MQ_TOPICS } from '/study/data/topics.js';
+import { isolateTree } from '/shared/bidi.js';
+import { startSiteI18n, addPairs } from '/shared/site-i18n.js';
+
+const KEY = 'launcher:plan_v3';
+const BAK = 'launcher:plan_v3_bak_v4';   // نسخة احتياطية من خطتك كما كانت قبل تحديث الخطة (تُؤخذ مرة واحدة)
+const DAYN = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const U = (k) => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let uid = 1; const nid = () => 'c' + Date.now().toString(36) + (uid++);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const DEFAULTS = defaultPlan();
+const raw0 = ls.get(KEY);
+if (raw0 && !ls.get(BAK)) ls.set(BAK, raw0);
+const BAK5 = 'launcher:plan_v3_bak_v5';   // backup before the v5 change (focus on theory + OSPE, themes, auto pace), taken once
+if (raw0 && !ls.get(BAK5)) ls.set(BAK5, raw0);
+const BAK6 = 'launcher:plan_v3_bak_v6';   // backup before the v6 change, taken once
+if (raw0 && !ls.get(BAK6)) ls.set(BAK6, raw0);
+try { const o = JSON.parse(raw0 || 'null'); const m = o && (o.mod || 'm1'); if (m && m !== DEFAULTS.mod && !ls.get(`${KEY}_bak_${m}`)) ls.set(`${KEY}_bak_${m}`, raw0); } catch (e) { /* unreadable plan: mergeSaved starts fresh */ }
+let S; try { S = mergeSaved(DEFAULTS, JSON.parse(raw0 || 'null')); } catch (e) { S = mergeSaved(DEFAULTS, null); }
+const save = () => ls.set(KEY, JSON.stringify(S));
+// English (default) or Arabic: plan item titles and topic names come from the plan data (shared/site-i18n.js).
+addPairs([...ADVICE_PAIRS, ...DEFAULTS.streams.flatMap((s) => s.items.filter((i) => i.en).map((i) => [i.t, i.en])), ...THEMES.map((x) => [x.ar, x.en]), ...Object.values(SUBJ_NAME)]);
+
+const TOPICS_OF = { study: MQ_TOPICS, ospe: MQ_TOPICS };
+function readSave(app) { try { return JSON.parse(ls.get(`${app}:mq_save_v1`) || 'null'); } catch (e) { return null; } }
+// مربوط = له مرجع في تطبيق وحفظ ذاك التطبيق موجود. علامته تعيش في التطبيق نفسه (مصدر واحد للحقيقة).
+const linked = (it, saves) => !!(it.ref && saves[it.ref.app]);
+function applyAuto() {
+  const saves = { study: readSave('study'), ospe: readSave('ospe') };
+  let dirty = false;
+  // أول مرة بعد الربط: علاماتك القديمة في الخطة تنكتب في التطبيق (بس الإضافة، ما ينمسح شيء)،
+  // واللي كان منجز من قبل ما يُحسب كأنه انعمل اليوم.
+  if (!S.linkInit) {
+    for (const s of S.streams) for (const it of s.items) {
+      if (!linked(it, saves)) continue;
+      const k = `${s.id}|${it.id}`; const st = saves[it.ref.app];
+      if (it.done && !appDone(st, it.ref, TOPICS_OF[it.ref.app])) { saves[it.ref.app] = setAppDone(st, it.ref, true, TOPICS_OF[it.ref.app], Date.now()).st; ls.set(`${it.ref.app}:mq_save_v1`, JSON.stringify(saves[it.ref.app])); }
+      S.seen[k] = it.done && it.doneAt ? it.doneAt : 'old';
+      it.done = false; it.doneAt = null;
+    }
+    S.linkInit = true; dirty = true;
+  }
+  for (const s of S.streams) for (const it of s.items) {
+    it.auto = false; it.seenAt = null; if (!linked(it, saves)) continue;
+    const k = `${s.id}|${it.id}`;
+    try { it.auto = appDone(saves[it.ref.app], it.ref, TOPICS_OF[it.ref.app]); } catch (e) { /* نتجاهل */ }
+    if (it.auto && !S.seen[k]) { S.seen[k] = T; dirty = true; }
+    if (!it.auto && S.seen[k]) { delete S.seen[k]; dirty = true; }
+    it.seenAt = it.auto ? S.seen[k] : null;
+    if (it.done) { it.done = false; it.doneAt = null; dirty = true; }
+  }
+  if (dirty) save();
+}
+// علامة على عنصر مربوط: تنكتب في حفظ التطبيق، فتظهر في التشك ليست والمحاضرة والأوسبي.
+function tickLinked(it, on) {
+  const app = it.ref.app; const st = readSave(app);
+  const r = setAppDone(st, it.ref, on, TOPICS_OF[app], Date.now());
+  ls.set(`${app}:mq_save_v1`, JSON.stringify(r.st));
+  return r.ok;
+}
+const isLinkedNow = (it) => !!readSave(it.ref.app);
+const APP_NAME = { study: 'التشك ليست في MORPH | Study Space', ospe: 'الأوسبي' };
+// أدوات المحاضرة في MORPH | Study Space (المحاضرة، التمهيد، التحديد، الهاي ييلد) مع تقدير وقت كل جزء.
+const mins = (h) => Math.round(h * 60);
+function extras(it) {
+  const r = it.ref; if (!r || r.app !== 'study' || !r.lectures || !r.lectures.length) return '';
+  const l = r.lectures[0]; const p = r.parts || {};
+  const a = [`<a class="go" href="/study/#lecture-${l}${r.stages ? '-' + r.stages[0] : ''}">📖 المراحل${p.lec ? ' ' + mins(p.lec) + 'د' : ''}</a>`, `<a class="go" href="/study/#primer-${l}">⟡ التمهيد ${mins(p.primer || 1 / 6)}د</a>`];
+  const td = (r.tahdeed || []).map((k) => TAHDEED.find((t) => t.key === k)).filter(Boolean); // التحديد أولاً، والملخصات في سطر تحته
+  td.filter((t) => !sumState(t)).forEach((t) => a.push(`<a class="go" href="/study/#tahdeed-${t.key}">◎ التحديد${p.tahdeed ? ' ' + mins(p.tahdeed) + 'د' : ''}</a>`));
+  const sm = td.filter(sumState).sort(byWeight).map((t) => `<a class="go sm" href="/study/#tahdeed-${t.key}">📄 ${sumState(t) === 'ok' ? 'ملخص معتمد' : 'ملخص'}</a>`);
+  a.push(`<a class="go" href="/study/#highyield">🔥 هاي ييلد</a>`);
+  return `<div class="ex2">${a.join('')}</div>${scopeLine(r)}${sm.length ? `<div class="ex2 ex-sum">${sm.join('')}</div>` : ''}`;
+}
+// حالة التحديد لكل محاضرة: موجود / ناقص / ما لقيته، مع وش تسوي (owner rule 2026-12-20).
+function scopeLine(r) {
+  const sc = scopeOf(r.lectures, r.stages); const L = SCOPE_LEVELS[sc.level];
+  const src = sc.src.map((k) => `<span class="ssrc">${esc(SCOPE_SRC[k])}</span>`).join('');
+  return `<div class="scope ${sc.level}"><b>${L.icon} ${esc(L.ar)}</b>${src}${adviceLine(r.lectures[0])}${sumsLine(sc.sums)}</div>`;
+}
+// نفس نصيحة بطاقة «كيف أذاكرها؟» داخل المحاضرة، من نفس الملف، فما يختلف كلام الخطة عن كلام الموقع.
+function adviceLine(l) { const a = adviceFor(l); return `<small class="advl"><b>${esc(a.head.ar)}</b><br><span>${esc(a.why.ar)}</span></small>`; }
+// الملخصات سطر لحالها تحت التحديد: مساعدة فقط (owner rule 2026-12-23).
+function sumsLine(sums) {
+  const L = ['ok', 'wait', 'un', 'no'].filter((k) => sums[k]); if (!L.length) return '';
+  return `<div class="ssum"><b>📄 الملخصات</b>${L.map((k) => `<span class="ssrc">${esc(SCOPE_SUMS[k])}</span>`).join('')}${sums.wait ? `<small>${esc(SCOPE_TIPS.pending)}</small>` : ''}</div>`;
+}
+function scopeCard() {
+  const rows = S.streams.filter((s) => !s.hidden).flatMap((s) => s.items).filter((it) => !isDone(it) && it.ref && it.ref.app === 'study' && it.ref.lectures && it.ref.lectures.length)
+    .map((it) => ({ it, sc: scopeOf(it.ref.lectures, it.ref.stages) })).filter((x) => x.sc.level !== 'ok');
+  if (!rows.length) return '';
+  const none = rows.filter((x) => x.sc.level === 'none'); const part = rows.filter((x) => x.sc.level === 'part');
+  const li = (x) => `<li><span class="stag" style="--c:${SUBJECTS[x.it.subj]?.color || 'var(--acc)'}">${esc((SUBJ_NAME[x.it.subj] || ['…'])[0])}</span>${esc(x.it.t)}</li>`;
+  return `<div class="card scopecard"><h2>⚠️ تنبيهات التحديد</h2><p class="sub">قبل ما تذاكر هذي، تأكد من تحديدها عشان ما تضيع وقتك على شي مو مطلوب أو تفوّت المطلوب.</p>`
+    + (none.length ? `<h3>${SCOPE_LEVELS.none.icon} ${esc(SCOPE_LEVELS.none.ar)} (${none.length})</h3><ul>${none.map(li).join('')}</ul><p class="sub">${esc(SCOPE_TIPS.none)}</p>` : '')
+    + (part.length ? `<h3>${SCOPE_LEVELS.part.icon} ${esc(SCOPE_LEVELS.part.ar)} (${part.length})</h3><ul>${part.map(li).join('')}</ul><p class="sub">${esc(SCOPE_TIPS.part)}</p>` : '') + '</div>';
+}
+function link(it) {
+  const r = it.ref; if (!r) return '';
+  if (r.app === 'study' && r.lectures && r.lectures.length) return `/study/#lecture-${r.lectures[0]}`;
+  if (r.lec) return `/${r.app}/#lecture-${r.lec}`;
+  return '';
+}
+
+// حالة الواجهة: تبقى كما هي بعد كل علامة (القائمة المفتوحة تبقى مفتوحة، ومكانك في الصفحة ما يتغير).
+let tab = 'today', sel = null, P, A, T, resetArm = false, undo = null, toastTimer = 0, pop = null;
+const open = new Set(); const filt = {}; const editing = new Set();
+const TABS = [['today', 'اليوم', '☀️'], ['subj', 'المواد', '📚'], ['map', 'الخريطة', '🗓'], ['set', 'الإعدادات', '⚙️']];
+const hrs = (x) => r1(x) + ' س';
+const pct = (x) => Math.round(x * 100);
+
+function ring(p, color, size = 64, label = pct(p) + '%', stroke = 7) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}"><circle class="tr" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}"/><circle class="pg" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, p))}" transform="rotate(-90 ${size / 2} ${size / 2})"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${size / 4.6}">${label}</text></svg>`;
+}
+
+function render() {
+  const y = window.scrollY;
+  T = todayKey(); applyAuto(); A = activeView(S); P = plan(A, T);
+  document.getElementById('tabs').innerHTML = TABS.map(([k, v, i]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-current="${tab === k ? 'page' : 'false'}"><b aria-hidden="true">${i}</b>${v}</button>`).join('');
+  document.getElementById('view').innerHTML = tab === 'today' ? viewToday() : tab === 'map' ? head() + viewMap() : tab === 'subj' ? viewSubj() : viewSet();
+  isolateTree(document.body);
+  window.scrollTo(0, y);
+  if (pop) { document.querySelector(`[data-row="${CSS.escape(pop)}"]`)?.classList.add('pop'); pop = null; }
+  if (tab === 'map') { const el = document.querySelector('.hd.td') || document.querySelector('.hd'); if (el) try { el.scrollIntoView({ inline: 'center', block: 'nearest' }); window.scrollTo(0, y); } catch (e) {} }
+  celebrate();
+}
+
+// ---- الإحساس بالإنجاز: حلقات، سلسلة أيام، سجل، أوسمة، احتفال ----
+function cheer(p, st, todayDone, todayLeft) {
+  if (todayLeft <= 0.01 && todayDone > 0) return 'خلصت مهام اليوم كلها 👏 أي شيء زيادة الحين بونص يخفف بكرة.';
+  if (todayDone > 0) return `ماشي صح 💪 باقي لك ${hrs(todayLeft)} اليوم وتقفل يومك.`;
+  if (st >= 3) return `سلسلتك ${st} أيام 🔥 لا تكسرها، علّم أول مهمة اليوم.`;
+  if (p >= 0.75) return 'قربت تخلص كل شيء. آخر دفعة وتكون جاهز ✨';
+  if (p >= 0.5) return 'عديت النص 🎯 كل علامة الحين تقربك أكثر.';
+  return 'ابدأ بأول مهمة تحت. كل علامة تتحسب وتبان لك هنا 🌱';
+}
+function hero() {
+  const by = doneDays(S); const st = streak(by, T); const p = overallPct(A.streams);
+  const a = P.alloc[T] || {}; let left = 0; A.streams.forEach((s) => { left += a[s.id]?.h || 0; });
+  const doneT = by[T] || 0; const goal = doneT + left; const g = goal > 0 ? doneT / goal : (doneT > 0 ? 1 : 0);
+  const next = A.streams.map((s) => s.exam).filter((d) => d >= T).sort()[0];
+  const dn = next ? Math.round((U(next) - U(T)) / 864e5) : null;
+  return `<div class="card hero">${ring(p, 'url(#gr)', 112, pct(p) + '%', 11).replace('<svg ', '<svg ').replace('</svg>', '<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>')}
+  <div class="stats"><div class="stat"><b><span class="flame ${st ? 'on' : ''}">🔥</span> ${st}</b><small>أيام متتالية</small></div>
+  <div class="stat">${ring(g, '#ffd76a', 46, pct(g) + '%', 5)}<small>هدف اليوم</small></div>
+  <div class="stat"><b>${dn == null ? '✓' : dn === 0 ? 'اليوم' : dn}</b><small>${dn == null ? 'ما فيه اختبارات' : dn === 0 ? 'اختبار' : 'يوم للاختبار الجاي'}</small></div></div>
+  <p class="msg">${esc(cheer(p, st, doneT, left))}</p></div>`;
+}
+function head() {
+  const cd = A.streams.map((s) => { const n = Math.round((U(s.exam) - U(T)) / 864e5); return `<div class="cdi" style="--c:${s.color}"><small>${esc(s.name)}</small><b>${n > 0 ? n : n === 0 ? 'اليوم' : 'مضى'}</b>${n > 0 ? ' يوم' : ''}<small>باقي ${hrs(streamHours(s))}</small>${EXAM_NOTES[s.id] ? `<small>${esc(EXAM_NOTES[s.id])}</small>` : ''}</div>`; }).join('');
+  let w = '';
+  for (const x of advice(A, P, T)) w += `<div class="warn">⚠️ ${esc(x.name)}: ناقص ${hrs(x.late)} قبل الموعد. زد ${hrs(x.perDay)} يومياً لهذي المادة، أو ارفع سعة أيامك من الإعدادات.</div>`;
+  if (P.relaxed) w += `<div class="warn">بعض الأيام فوق ${S.settings.load}% من سعتك (أحمر في الخريطة) عشان نلحق المواعيد.</div>`;
+  if (!w) w = `<div class="good">✅ كل موادك تخلص قبل مواعيدها.</div>`;
+  if (P.pace) w += `<p class="sub" style="margin-top:8px">⚡ سرعة تلقائية: ${hrs(P.pace)} يومياً على الأقل، محسوبة كل يوم من الباقي. إذا فاتك يوم بدون علامات، الباقي يتوزع تلقائياً على الأيام الجاية.</p>`;
+  return `<div class="card"><div class="cd">${cd}</div>${w}</div>`;
+}
+function pressureCard() {
+  const p = pressure(A, T); if (!p) return '';
+  const w = Math.min(100, Math.round(p.ratio * 100)); const col = p.ratio > 1 ? 'var(--bad)' : p.ratio > S.settings.load / 100 ? 'var(--warn)' : 'var(--ok)';
+  const msg = p.ratio > 1 ? 'المطلوب أكثر من وقتك قبل أقرب اختبار: ركّز على الأهم.' : p.ratio > S.settings.load / 100 ? 'الوقت ضيق لكنه يكفي.' : 'الضغط مريح 😌';
+  return `<div class="card"><h2>كيف يومك؟</h2><div class="mood"><button data-mood="tired">😴 تعبان</button><button data-mood="off">🌿 راحة اليوم</button><button data-mood="boost">🔥 عندي وقت (+2 س)</button><button data-mood="reset">↺ عادي</button></div>
+  <p class="sub" style="margin-top:10px">قبل أقرب اختبار (${p.next.slice(5)}): المطلوب ${hrs(p.need)} من ${hrs(p.cap)}. ${msg}</p><div class="meter"><i style="width:${w}%;background:${col}"></i></div></div>`;
+}
+function viewToday() {
+  let h = ''; const a = P.alloc[T] || {};
+  // theory first, then its OSPE station: the practical team advises studying the related theory before the lab summary
+  [...A.streams].sort((x, y) => (x.follow ? 1 : 0) - (y.follow ? 1 : 0)).forEach((s) => { (a[s.id]?.segs || []).forEach((g) => { h += taskRow(s, g.it, g.h, g.part); }); });
+  const doneT = []; A.streams.forEach((s) => s.items.forEach((i) => { if (manualToday(i, T)) doneT.push([s, i]); }));
+  const dn = doneT.map(([s, i]) => taskRow(s, i, i.h, false)).join('');
+  if (!h) h = '<p class="mut">ما فيه مذاكرة مجدولة اليوم 🎉 استمتع، أو افتح «المواد» وقدّم شيئاً.</p>';
+  const nx = []; for (let i = 1; i <= 3; i++) { const d = add(T, i); const x = P.alloc[d]; if (x) nx.push(`<div class="mut" style="font-size:13px;margin:6px 0">${DAYN[dow(d)]} ${d.slice(8)}: ${A.streams.filter((s) => x[s.id]).map((s) => `<span style="color:${s.color}">${esc(s.name)} ${hrs(x[s.id].h)}</span>`).join(' · ')}</div>`); }
+  const th = [...new Set(A.streams.flatMap((s) => (a[s.id]?.segs || []).map((g) => g.it.theme)).filter((x) => x != null && THEMES[x]))].map((x) => THEMES[x].ar);
+  const thLine = th.length ? `<p class="sub">🧩 موضوع اليوم: ${th.map(esc).join(' ثم ')}. ذاكر النظري أول، وبعده محطة الأوسبي حقته (أسهل وأسرع).</p>` : '';
+  return `${hero()}<div class="card"><h2>مهام اليوم · ${DAYN[dow(T)]} ${+T.slice(8)}</h2>${thLine}${h}${dn ? `<p class="sub" style="margin-top:10px">أنجزتها اليوم ✓</p>${dn}` : ''}</div>
+  ${nx.length ? `<div class="card"><h2>الأيام الجاية</h2>${nx.join('')}</div>` : ''}${pressureCard()}${scopeCard()}${heat()}${badges()}`;
+}
+function heat() {
+  const by = doneDays(S); const ex = new Set(A.streams.map((s) => s.exam));
+  const last = A.streams.map((s) => s.exam).sort().pop() || T; const first = S.settings.start;
+  const days = range(first, last > T ? last : T);
+  const lv = (h) => (!h ? '' : h < 1 ? 'l1' : h < 2 ? 'l2' : h < 4 ? 'l3' : 'l4');
+  const total = Object.values(by).reduce((x, y) => x + y, 0);
+  return `<div class="card"><h2>سجل إنجازك</h2><p class="sub">كل مربع يوم، ويغمق كل ما أنجزت أكثر. أنجزت ${hrs(total)} إلى الآن.</p><div class="heat">${days.map((d) => `<div class="hc ${lv(by[d])} ${d === T ? 'td' : ''} ${ex.has(d) ? 'ex' : ''} ${d > T ? 'fut' : ''}" title="${d}: ${r1(by[d] || 0)} س">${+d.slice(8)}</div>`).join('')}</div></div>`;
+}
+function badges() {
+  const by = doneDays(S); const st = streak(by, T); const days = Object.keys(by).length; const p = overallPct(A.streams);
+  const list = [['🌱', 'أول علامة', days >= 1], ['🔥', '3 أيام متتالية', st >= 3], ['⚡', '7 أيام متتالية', st >= 7], ['🎯', 'ربع الطريق', p >= 0.25], ['🏔', 'نص الطريق', p >= 0.5], ['🚀', '75%', p >= 0.75], ['🏆', 'خلصت كل شيء', p >= 0.999],
+    ...S.streams.map((s) => [s.hidden ? '📦' : '✅', `خلصت ${s.name}`, streamPct(s) >= 0.999])];
+  return `<div class="card"><h2>أوسمتك</h2><div class="badges">${list.map(([i, t, on]) => `<span class="bd ${on ? '' : 'lock'}"><span aria-hidden="true">${i}</span>${esc(t)}</span>`).join('')}</div></div>`;
+}
+function taskRow(s, it, h, part, opts = {}) {
+  const l = link(it); const d = isDone(it); const k = `${s.id}|${it.id}`;
+  const sc = it.subj && SUBJECTS[it.subj] ? SUBJECTS[it.subj].color : s.color;   // each row wears its subject's colour (Micro never looks like Pharma)
+  const tag = it.subj && SUBJ_NAME[it.subj] ? `<span class="stag">${esc(SUBJ_NAME[it.subj][0])}</span>` : '';
+  return `<div class="task ${d ? 'dn' : ''}" style="--c:${sc}" data-row="${k}"><button class="ck ${d ? 'on' : ''}" data-tick="${k}" role="checkbox" aria-checked="${d}" aria-label="${esc(it.t)}">${d ? '✓' : ''}</button><span class="t">${tag}<b>${esc(it.t)}</b>${part ? ' <span class="mut">(جزء)</span>' : ''}<small>${opts.noSubj ? '' : esc(s.name) + ' · '}${hrs(h)}${it.ref?.parts ? ' تقريباً' : ''}${it.ref && isLinkedNow(it) ? ' · <span class="auto">🔗 مربوط</span>' : ''}</small>${!d ? extras(it) : ''}</span>${l && !d && !it.ref?.parts ? `<a class="go" href="${l}">افتح</a>` : ''}</div>`;
+}
+function viewSubj() {
+  const act = S.streams.filter((s) => !s.hidden); const arch = S.streams.filter((s) => s.hidden);
+  return `<div class="card"><p class="sub" style="margin:0">اضغط المادة تفتح محاضراتها. خلصت مادة أو ما عاد تذاكرها؟ «أرشفة» تشيلها من الجدول وتقدر ترجعها أي وقت.</p></div>`
+    + act.map(subjCard).join('') + (arch.length ? `<h2 style="margin-top:18px">📦 المؤرشفة</h2>` + arch.map(subjCard).join('') : '');
+}
+function subjCard(s) {
+  const isOpen = open.has(s.id); const p = streamPct(s); const f = P.fin[s.id]; const left = s.items.filter((i) => !isDone(i)).length;
+  const fl = filt[s.id] || 'all'; const ed = editing.has(s.id);
+  const items = s.items.filter((i) => fl === 'all' || (fl === 'left' ? !isDone(i) : isDone(i)));
+  const body = !isOpen ? '' : `<div class="tools">${s.hidden ? `<button data-unarch="${s.id}">↩ رجّعها للجدول</button>` : `<button data-all="${s.id}">✓ علّم الكل منجز</button><button data-none="${s.id}">↺ ألغِ علاماتي</button><button data-arch="${s.id}">📦 أرشفة المادة</button>`}<button data-edit="${s.id}">${ed ? 'تم ✓' : '✎ تعديل'}</button></div>
+  <div class="chips" style="--c:${s.color}">${[['all', 'الكل'], ['left', `الباقي ${left}`], ['done', `المنجز ${s.items.length - left}`]].map(([k, v]) => `<button data-filt="${s.id}|${k}" class="${fl === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+  ${ed ? `<div class="row"><label>الاختبار</label><input type="date" value="${s.exam}" data-ex="${s.id}"><label>ساعات يومياً (0 = كل المتاح)</label><input type="number" min="0" step="0.25" value="${s.quota}" style="width:72px" data-q="${s.id}"></div>
+  <div class="row"><label>يبدأ من</label><input type="date" value="${s.start}" data-st="${s.id}"><label>أو بعد انتهاء</label><select data-af="${s.id}"><option value="">بدون</option>${S.streams.filter((x) => x.id !== s.id).map((x) => `<option value="${x.id}" ${s.after === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+  ${items.map((i) => `<div class="it"><input class="tt" value="${esc(i.t)}" data-nm="${s.id}|${i.id}" aria-label="الاسم"><input type="number" min="0.25" step="0.25" value="${i.h}" data-hh="${s.id}|${i.id}" aria-label="الساعات"><span><button class="ic" data-up="${s.id}|${i.id}" aria-label="فوق">▲</button><button class="ic" data-dn="${s.id}|${i.id}" aria-label="تحت">▼</button><button class="ic" data-del="${s.id}|${i.id}" aria-label="احذف">✕</button></span></div>`).join('')}
+  <div class="row"><button class="sm" data-add="${s.id}">+ إضافة عنصر</button></div>`
+    : items.map((i) => taskRow(s, i, i.h, false, { noSubj: true })).join('') || '<p class="mut">ما فيه شيء هنا.</p>'}`;
+  return `<div class="card subj ${isOpen ? 'open' : ''} ${s.hidden ? 'arch' : ''}" style="--c:${s.color}"><div class="shead" data-open="${s.id}" role="button" tabindex="0" aria-expanded="${isOpen}">${ring(p, s.color, 54)}<span class="nm"><b>${esc(s.name)}</b><small>${s.hidden ? 'مؤرشفة · ' : ''}${left ? `باقي ${left} من ${s.items.length} · ${hrs(streamHours(s))}` : 'خلصت كلها 🎉'}${!s.hidden && f && f !== '0000-00-00' ? ` · تخلص ${f.slice(5)}` : ''}</small></span><span class="caret" aria-hidden="true">◂</span></div>${body}</div>`;
+}
+function viewMap() {
+  const st = S.settings, ex = A.streams.map((s) => s.exam).sort(); if (!ex.length) return '<div class="card"><p class="mut">كل المواد مؤرشفة.</p></div>';
+  const a0 = st.start < T ? st.start : T, days = range(a0, ex[ex.length - 1]); const n = days.length;
+  let g = `<div class="tlg" style="grid-template-columns:96px repeat(${n},48px)">`;
+  g += `<div class="cell lab"></div>` + days.map((d) => `<div class="cell hd ${[5, 6].includes(dow(d)) ? 'we' : ''} ${d === T ? 'td' : ''} ${d === sel ? 'sel' : ''}" data-day="${d}"><span>${DAYN[dow(d)]}</span><b>${+d.slice(8)}</b></div>`).join('');
+  const used = {};
+  A.streams.forEach((s) => {
+    g += `<div class="cell lab"><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</div>`;
+    g += days.map((d) => { const past = d < T; const h = past ? pastHours(A, d, s.id) : (P.alloc[d]?.[s.id]?.h || 0); used[d] = (used[d] || 0) + h; const al = h ? Math.min(1, .35 + h / 3) : 0;
+      return `<div class="cell ${past ? 'past' : ''}" data-day="${d}">${h ? `<span class="chip" style="background:${s.color};opacity:${al}">${r1(h)}</span>` : ''}${d === s.exam ? '<span class="ex">🎯</span>' : ''}</div>`; }).join('');
+  });
+  g += `<div class="cell lab">الحِمل</div>` + days.map((d) => { const c = effCap(A, d, P.pace), u = used[d] || 0, p = c > 0 ? u / c : (u > 0 ? 2 : 0); const col = p > 1.001 ? 'var(--bad)' : p > st.load / 100 + .001 ? 'var(--warn)' : 'var(--ok)'; return `<div class="cell" data-day="${d}"><div class="bar" title="${r1(u)}/${r1(c)}"><i style="height:${Math.min(100, p * 100)}%;background:${col}"></i></div></div>`; }).join('');
+  g += `<div class="cell lab">حر</div>` + days.map((d) => { const fr = effCap(A, d, P.pace) - (used[d] || 0); return `<div class="cell" data-day="${d}" style="font-size:11px;color:${fr < 0 ? 'var(--bad)' : 'var(--mut)'}">${r1(fr)}</div>`; }).join('');
+  g += '</div>';
+  const leg = `<div class="leg"><span>🎯 يوم الاختبار</span><span>الرقم = ساعات المذاكرة</span><span>الحِمل: أخضر عادي · أصفر فوق هدفك · أحمر فوق سعة اليوم</span></div>`;
+  return `<div class="card"><h2>الخريطة اليومية</h2><p class="sub">اضغط أي يوم لتعديل سعته أو مشاهدة مهامه.</p><div class="tl">${g}</div>${leg}</div>${sel ? daySheet() : ''}`;
+}
+function daySheet() {
+  const d = sel, a = P.alloc[d] || {}, c = effCap(A, d, P.pace), custom = S.dayCap[d] != null; let h = '';
+  A.streams.forEach((s) => {
+    if (d <= T) s.items.filter((i) => i.done && !i.auto && i.doneAt === d).forEach((i) => { h += taskRow(s, i, i.h, false); });
+    if (d >= T) (a[s.id]?.segs || []).forEach((x) => { h += taskRow(s, x.it, x.h, x.part); });
+  });
+  return `<div class="card"><h2>${DAYN[dow(d)]} ${d}</h2><div class="row"><label>سعة المذاكرة بالساعات</label><input type="number" min="0" max="14" step="0.5" value="${c}" style="width:72px" data-cap="${d}"><button class="sm" data-cap0="${d}">يوم إجازة (0)</button>${custom ? `<button class="sm" data-capr="${d}">الافتراضي</button>` : ''}</div>${h || '<p class="mut">لا شيء مجدول.</p>'}</div>`;
+}
+function viewSet() {
+  const st = S.settings;
+  const presets = [['خفيف', 60], ['عادي', 80], ['مكثف', 100]].map(([n, v]) => `<button class="sm" data-load="${v}" ${st.load === v ? 'style="border-color:var(--acc)"' : ''}>${n} (${v}%)</button>`).join('');
+  return `<div class="card"><h2>وقتك</h2>
+ <div class="row"><label>ساعات المذاكرة بأيام الدوام</label><input type="number" min="0" max="14" step="0.5" value="${st.wk}" style="width:72px" data-set="wk"></div>
+ <div class="row"><label>ساعات المذاكرة بالويكند (جمعة وسبت)</label><input type="number" min="0" max="14" step="0.5" value="${st.we}" style="width:72px" data-set="we"></div>
+ <div class="row"><label>سعة يوم الاختبار</label><input type="number" min="0" max="14" step="0.5" value="${st.examDay}" style="width:72px" data-set="examDay"></div>
+ <div class="row"><label>هدف الحِمل % (الباقي راحة)</label><input type="number" min="30" max="100" step="5" value="${st.load}" style="width:72px" data-set="load">${presets}</div>
+ <div class="row"><label>السرعة</label><button class="sm" data-pace="auto" ${st.pace === 'auto' ? 'style="border-color:var(--acc)"' : ''}>⚡ تلقائية حسب الباقي</button><button class="sm" data-pace="manual" ${st.pace !== 'auto' ? 'style="border-color:var(--acc)"' : ''}>يدوية (ساعاتي فوق)</button></div>
+ <div class="row"><label>أقصى ساعات في اليوم (التلقائية)</label><input type="number" min="1" max="16" step="0.5" value="${st.maxDay || 10}" style="width:72px" data-set="maxDay"></div>
+ <div class="row"><label>أول يوم في الخطة</label><input type="date" value="${st.start}" data-set="start"></div></div>
+ <div class="card"><h2>نقل الخطة بين الأجهزة</h2><p class="sub">الخطة تنحفظ في هذا المتصفح. انسخ النص وألصقه في جهازك الثاني ثم «استيراد».</p>
+ <textarea id="xfer" spellcheck="false">${esc(JSON.stringify({ settings: S.settings, dayCap: S.dayCap, seen: S.seen, cele: S.cele, linkInit: S.linkInit, focusV2: true, streams: S.streams.map((s) => ({ id: s.id, exam: s.exam, start: s.start, after: s.after, quota: s.quota, hidden: !!s.hidden, items: s.items.map((i) => ({ id: i.id, h: i.h, done: i.done || i.auto, doneAt: i.doneAt, ...(i.hEdited ? { hEdited: true } : {}), ...(i.custom ? { custom: true, t: i.t } : {}) })) })) }))}</textarea>
+ <div class="row"><button data-import>استيراد من النص</button><span id="xmsg" class="mut"></span></div></div>
+ ${ls.get(BAK5) || ls.get(BAK) ? `<div class="card"><h2>نسخة احتياطية</h2><p class="sub">نسخ من خطتك كما كانت قبل التحديثات.</p>${ls.get(BAK5) ? '<button data-restore="v5">قبل تحديث 20 ديسمبر (التركيز والمواضيع)</button> ' : ''}${ls.get(BAK) ? '<button data-restore="v4">قبل الواجهة الجديدة</button>' : ''}</div>` : ''}
+ <div class="card"><button class="big" data-reset>${resetArm ? 'اضغط مرة ثانية لتأكيد الرجوع للخطة الأصلية' : 'رجوع للخطة الأصلية'}</button></div>`;
+}
+
+// ---- إشعار سفلي مع «تراجع»، واحتفال ----
+function toast(msg, canUndo, cele) {
+  const el = document.getElementById('toast'); clearTimeout(toastTimer);
+  el.innerHTML = `<div class="toast ${cele ? 'cele' : ''}"><span>${esc(msg)}</span>${canUndo ? '<button class="sm" data-undo>تراجع</button>' : ''}</div>`;
+  toastTimer = setTimeout(() => { el.innerHTML = ''; undo = null; }, cele ? 4500 : 5000);
+}
+// التراجع يرجّع العلامات اللي كتبناها في التطبيقات بوقت جديد (فتفوز على أي نسخة أقدم بالمزامنة).
+function restoreApps(apps) {
+  for (const [a, raw] of Object.entries(apps || {})) {
+    if (raw == null) continue; const cur = readSave(a); let old; try { old = JSON.parse(raw); } catch (e) { continue; }
+    if (!cur || !old) continue; const now = Date.now();
+    for (const [k, v] of Object.entries(old.checklist || {})) if (!cur.checklist?.[k] || cur.checklist[k].done !== v.done) (cur.checklist ||= {})[k] = { ...(cur.checklist?.[k] || {}), done: !!v.done, at: now, paid: !!(cur.checklist?.[k]?.paid || v.paid) };
+    for (const k of Object.keys(cur.checklist || {})) if (!old.checklist?.[k] && cur.checklist[k].done) cur.checklist[k] = { ...cur.checklist[k], done: false, at: now };
+    for (const [k, v] of Object.entries(old.manualDone || {})) if (!cur.manualDone?.[k] || cur.manualDone[k].on !== v.on) (cur.manualDone ||= {})[k] = { on: !!v.on, at: now };
+    for (const k of Object.keys(cur.manualDone || {})) if (!old.manualDone?.[k] && cur.manualDone[k].on) cur.manualDone[k] = { on: false, at: now };
+    ls.set(`${a}:mq_save_v1`, JSON.stringify(cur));
+  }
+}
+function snap() { undo = JSON.stringify({ plan: S, apps: Object.fromEntries(['study', 'ospe'].map((a) => [a, ls.get(`${a}:mq_save_v1`)])) }); }
+function celebrate() {
+  const fresh = newMilestones(A, S.cele); if (!fresh.length) return;
+  fresh.forEach((k) => { S.cele[k] = 1; }); save();
+  const top = fresh.map((k) => k.split(':')).sort((a, b) => b[1] - a[1])[0];
+  const s = S.streams.find((x) => x.id === top[0]);
+  // أول فتح بعد التحديث: الإنجازات القديمة تُسجَّل بهدوء بدون احتفال.
+  if (!S.cele._init) { S.cele._init = 1; save(); return; }
+  toast(+top[1] === 100 ? `🏆 خلصت ${s.name} كاملة!` : `🎉 وصلت ${top[1]}% من ${s.name}`, false, true);
+  confetti(innerWidth / 2, innerHeight / 2, 90);
+}
+function confetti(x, y, n = 26) {
+  if (reduced) return; const cv = document.getElementById('fx'); const c = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#34d399', '#a78bfa', '#ffd76a', '#f472b6', '#38bdf8'];
+  const ps = Array.from({ length: n }, () => ({ x, y, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: 3 + Math.random() * 4, c: cols[Math.random() * 5 | 0], a: 1 }));
+  let f = 0; (function tick() { c.clearRect(0, 0, cv.width, cv.height); ps.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.a -= .016; c.globalAlpha = Math.max(0, p.a); c.fillStyle = p.c; c.fillRect(p.x, p.y, p.r, p.r * 1.6); }); if (++f < 70) requestAnimationFrame(tick); else c.clearRect(0, 0, cv.width, cv.height); })();
+}
+
+function find(p) { const [sid, iid] = p.split('|'); const s = S.streams.find((x) => x.id === sid); return [s, s.items.find((i) => i.id === iid), s.items.findIndex((i) => i.id === iid)]; }
+function setDone(p, on) { const [, i] = find(p); i.done = on; i.doneAt = on ? T : null; }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); const hd = e.target.closest('[data-day]'); const sh = e.target.closest('[data-open]');
+  if (b && b.dataset.tab) { tab = b.dataset.tab; resetArm = false; render(); window.scrollTo(0, 0); return; }
+  if (b && 'undo' in b.dataset) { if (undo) { const u = JSON.parse(undo); restoreApps(u.apps); S = mergeSaved(DEFAULTS, u.plan); undo = null; save(); render(); toast('رجعت مثل ما كانت', false); } return; }
+  if (b) {
+    const d = b.dataset;
+    if (d.tick) { const [s, it] = find(d.tick); const on = !isDone(it); snap(); const lk = linked(it, { [it.ref?.app]: it.ref ? readSave(it.ref.app) : null }); if (lk) { if (!tickLinked(it, on)) { render(); toast('هذي خلّصت مراحلها كلها داخل المحاضرة، فتنلغى من هناك', false); return; } } else setDone(d.tick, on); if (on) { pop = d.tick; const r = b.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2); if (navigator.vibrate) navigator.vibrate(12); } save(); render(); toast(on ? `✓ ${it.t}${lk ? ' · تعلّمت في ' + APP_NAME[it.ref.app] : ''}` : `ألغيت: ${it.t}${lk ? ' · وانلغت في ' + APP_NAME[it.ref.app] : ''}`, true); return; }
+    if (d.all) { const s = S.streams.find((x) => x.id === d.all); snap(); let n = 0; s.items.forEach((i) => { if (!isDone(i)) { if (linked(i, { [i.ref?.app]: i.ref ? readSave(i.ref.app) : null })) tickLinked(i, true); else { i.done = true; i.doneAt = null; } n++; } }); /* علامة جماعية = ذاكرتها قبل؛ ما تُحسب من مهام اليوم ولا السجل */ save(); render(); toast(`علّمت ${n} منجز في ${s.name}`, true); return; }
+    if (d.none) { const s = S.streams.find((x) => x.id === d.none); snap(); s.items.forEach((i) => { i.done = false; i.doneAt = null; }); save(); render(); toast(`ألغيت علامات الخطة في ${s.name}. علامات التطبيق تُلغى من العنصر نفسه`, true); return; }
+    if (d.arch || d.unarch) { const id = d.arch || d.unarch; const s = S.streams.find((x) => x.id === id); snap(); s.hidden = !!d.arch; save(); render(); toast(d.arch ? `📦 ${s.name} انشالت من الجدول` : `${s.name} رجعت للجدول`, true); return; }
+    if (d.edit) { editing.has(d.edit) ? editing.delete(d.edit) : editing.add(d.edit); render(); return; }
+    if (d.filt) { const [sid, k] = d.filt.split('|'); filt[sid] = k; render(); return; }
+    if (d.cap0) S.dayCap[d.cap0] = 0;
+    else if (d.capr) delete S.dayCap[d.capr];
+    else if (d.mood) { const c = effCap(A, T, P.pace); if (d.mood === 'reset') delete S.dayCap[T]; else S.dayCap[T] = dayMood[d.mood](c); }
+    else if (d.load) S.settings.load = +d.load;
+    else if (d.pace) S.settings.pace = d.pace === 'auto' ? 'auto' : 'manual';
+    else if (d.up || d.dn) { const k = d.up || d.dn; const [s, , x] = find(k); const y = d.up ? x - 1 : x + 1; if (y >= 0 && y < s.items.length) [s.items[x], s.items[y]] = [s.items[y], s.items[x]]; }
+    else if (d.del) { snap(); const [s, , x] = find(d.del); const [gone] = s.items.splice(x, 1); save(); render(); toast(`حذفت: ${gone.t}`, true); return; }
+    else if (d.add) { const s = S.streams.find((x) => x.id === d.add); s.items.push({ id: nid(), t: 'عنصر جديد', h: 1, done: false, doneAt: null, custom: true }); }
+    else if ('import' in d) { try { const j = JSON.parse(document.getElementById('xfer').value); snap(); S = mergeSaved(DEFAULTS, j); save(); resetArm = false; render(); toast('تم الاستيراد', true); } catch (er) { document.getElementById('xmsg').textContent = 'النص غير صالح'; } return; }
+    else if ('restore' in d) { try { snap(); const bk = JSON.parse(ls.get(d.restore === 'v5' ? BAK5 : BAK)); if (d.restore === 'v5' && bk) bk.focusV2 = true; S = mergeSaved(DEFAULTS, bk); save(); render(); toast('رجعت النسخة الاحتياطية', true); } catch (er) { toast('النسخة الاحتياطية غير صالحة', false); } return; }
+    else if ('reset' in d) { if (!resetArm) { resetArm = true; render(); return; } snap(); S = mergeSaved(DEFAULTS, null); resetArm = false; save(); render(); toast('رجعت للخطة الأصلية', true); return; }
+    else return;
+    save(); render(); return;
+  }
+  if (sh) { const id = sh.dataset.open; open.has(id) ? open.delete(id) : open.add(id); render(); return; }
+  if (hd && tab === 'map' && !e.target.closest('input')) { sel = sel === hd.dataset.day ? null : hd.dataset.day; render(); }
+});
+document.addEventListener('keydown', (e) => { const sh = e.target.closest?.('[data-open]'); if (sh && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sh.click(); } });
+document.addEventListener('change', (e) => {
+  const t = e.target, d = t.dataset; let ch = true;
+  if (d.nm) { const i = find(d.nm)[1]; i.t = t.value; i.custom = true; }
+  else if (d.hh) { const i = find(d.hh)[1]; i.h = Math.max(.25, parseFloat(t.value) || 1); i.hEdited = true; }
+  else if (d.ex) { const s = S.streams.find((x) => x.id === d.ex); s.exam = t.value || s.exam; }
+  else if (d.st) S.streams.find((s) => s.id === d.st).start = t.value || S.settings.start;
+  else if (d.af) S.streams.find((s) => s.id === d.af).after = t.value || null;
+  else if (d.q) S.streams.find((s) => s.id === d.q).quota = Math.max(0, parseFloat(t.value) || 0);
+  else if (d.cap) S.dayCap[d.cap] = Math.max(0, parseFloat(t.value) || 0);
+  else if (d.set) { const k = d.set; S.settings[k] = k === 'start' ? (t.value || S.settings.start) : Math.max(0, parseFloat(t.value) || 0); }
+  else ch = false;
+  if (ch) { save(); render(); }
+});
+// رجعت من التطبيق (بعد ما خلصت محاضرة): نحدّث العلامات التلقائية.
+addEventListener('pageshow', (e) => { if (e.persisted) render(); });
+addEventListener('storage', (e) => { if (e.key && /:mq_save_v1$/.test(e.key)) render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+render();
+startSiteI18n();
+</script>
+<script src="/shared/sw-register.js" defer></script>
+<script src="/shared/anim-guard.js" defer></script>
+</body>
+</html>

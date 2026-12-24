@@ -1,0 +1,22 @@
+// English for the OSPE section page (js/ui/ospe.js) and the station names in data/ospe.js.
+export const OSPE_EN = [
+  ['الاختبار العملي: الأحد 27 ديسمبر 2026 · 1:00 إلى 1:45 ظهراً', 'Practical exam: Sunday 27 December 2026 · 1:00 to 1:45 pm'],
+  ['20 محطة، دقيقتان لكل محطة، و5 دقائق مراجعة، المجموع 45 دقيقة.', '20 stations, 2 minutes per station and 5 minutes of review, 45 minutes in total.'],
+  ['عرض متزامن: تُعرض المحطات على الشاشة لكل الطلبة بنفس الوقت.', 'Synchronised display: the stations are shown on the screen to all students at the same time.'],
+  ['تنتقل الشاشة للمحطة التالية تلقائياً بعد دقيقتين.', 'The screen moves to the next station automatically after two minutes.'],
+  ['ما تقدر ترجع لمحطة سابقة أثناء العرض.', 'You cannot go back to an earlier station during the display.'],
+  ['بعد المحطة العشرين تُعاد المحطات بسرعة خلال 5 دقائق للمراجعة.', 'After station 20 the stations are shown again quickly for 5 minutes of review.'],
+  ['اكتب إجابة كل محطة في خانتها وبرقمها الظاهر على الشاشة.', 'Write the answer of each station in its box, with the number shown on the screen.'],
+  ['الأوسبي (العملي)', 'OSPE (practical)'], ['من', 'of'], ['الأوسبي', 'OSPE'], ['محطات الأوسبي', 'OSPE stations'],
+  ['تطبيق مستقل لمحطات الاختبار العملي، موازي لـMORPH | Study Space النظري: محتواه وأسئلته وتقدمه لحاله. كل محطة: مراحل بنقاط مفتاحية وأسئلة على صور السلايدات.', 'A separate app for the practical exam stations, parallel to the theory MORPH | Study Space: its own content, questions and progress. Each station has stages of key points and questions on the slide pictures.'],
+  [' محطات جاهزة · إنجاز المراحل ', ' stations ready · stages done '], [' مراحل', ' stages'],
+  ['قيد التجهيز: ننتظر مصدر المحطة من الدكتور', 'In preparation: waiting for the station source from the doctor'],
+  ['المحطات مبنية من ملفات العملي.', 'The stations are built from the practical files.'],
+  ['خارج الاختبار', 'Not in the exam'], ['خارج اختبار العملي. باقية للفائدة وتقدمك فيها محفوظ.', 'Not in the practical exam. Kept for reference, with your progress saved.'],
+  ['الأحياء الدقيقة', 'Microbiology'], ['الباثولوجي', 'Pathology'], ['الهستولوجي', 'Histology'], ['الجراحة', 'Surgery'],
+  ['تعرّف البكتيريا موجبة الغرام', 'Identification of Gram-positive bacteria'], ['تعرّف العصيات سالبة الغرام', 'Identification of Gram-negative bacilli'],
+  ['اختبار الحساسية للمضادات الحيوية', 'Antimicrobial susceptibility testing'], ['التقنيات الجزيئية لتشخيص الفيروسات', 'Molecular techniques for diagnosing viruses'],
+  ['التشخيص المخبري للطفيليات', 'Laboratory diagnosis of parasites'], ['إصابة الخلية والتكيّف', 'Cell injury and adaptation'], ['الالتهاب', 'Inflammation'],
+  ['اضطرابات الديناميكا الدموية', 'Hemodynamic disorders'], ['الأورام', 'Neoplasia'], ['النسيج الضام الرخو', 'Loose connective tissue'], ['الأوعية الدموية الصغيرة', 'Small blood vessels'],
+  ['سرطان الثدي: أخذ التاريخ والفحص', 'Breast cancer: history taking and examination'],
+];

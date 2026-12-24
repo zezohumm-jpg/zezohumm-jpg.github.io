@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17102e">
+<title>MORPH | Study Space</title>
+<script>
+// شاشة البداية: إذا اختار المستخدم تطبيقاً يفتح مباشرة، إلا عند الرجوع بزر القائمة (?menu=1).
+(function () {
+  try {
+    var s = localStorage.getItem('launcher:start');
+    if (s && s !== 'menu' && !/[?&]menu=1/.test(location.search) && /^(study|ospe)$/.test(s)) location.replace('/' + s + '/');
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#3a2a6e 0,#17102e 60%);color:#f4f0ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px calc(28px + env(safe-area-inset-bottom))}
+h1{margin:8px 0 4px;font-size:clamp(26px,6vw,38px);letter-spacing:.3px}
+p.sub{margin:0 0 24px;color:#c9bff0}
+.grid{display:grid;gap:14px;width:100%;max-width:760px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{display:block;text-decoration:none;color:inherit;border-radius:18px;padding:20px 18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);transition:transform .15s,background .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.12);outline:2px solid #ffd76a}
+.card .ic{font-size:34px}
+.card h2{margin:10px 0 4px;font-size:20px}
+.card small{color:#c9bff0}
+.card.wn{border-color:rgba(255,215,106,.5);background:linear-gradient(135deg,rgba(255,215,106,.14),rgba(255,255,255,.06))}
+#wn-badge[hidden]{display:none}
+#wn-badge{display:inline-block;min-width:22px;padding:1px 8px;border-radius:999px;background:#ffd76a;color:#2a1f4d;font:800 13px system-ui;text-align:center;vertical-align:middle}
+.set{margin-top:28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;color:#c9bff0}
+select{background:#2a1f4d;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;font:inherit}
+#account{margin-top:26px;width:100%;max-width:760px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-align:center}
+#account button{background:#ffd76a;color:#2a1f4d;border:0;border-radius:10px;padding:9px 14px;font:700 15px system-ui;margin:4px;cursor:pointer}
+#account button.alt{background:#2a1f4d;color:#fff;border:1px solid rgba(255,255,255,.3)}
+#acc-msg{min-height:1.2em;margin:6px 0 0;color:#c9bff0}#acc-msg.bad{color:#ff9aa8}
+#acc-dialog{border:1px solid rgba(255,255,255,.25);border-radius:16px;background:#1f1640;color:#fff;padding:18px;width:min(92vw,360px)}
+#acc-dialog::backdrop{background:rgba(0,0,0,.6)}
+#acc-dialog input{width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#2a1f4d;color:#fff;font:inherit;direction:ltr;text-align:left}
+#acc-dialog .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#acc-form-msg{min-height:1.2em;color:#ff9aa8;margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<h1>MORPH | Study Space</h1>
+<p class="sub">اختر المادة</p>
+<main class="grid">
+  <a class="card" href="/study/"><div class="ic">🌌</div><h2>MORPH | Study Space</h2><small>بانتظار مقرر الترم الثاني</small></a>
+  <a class="card wn" href="/whatsnew/"><div class="ic">✨</div><h2>قائمة الإضافات الجديدة <span id="wn-badge" hidden></span></h2><small>وش الجديد في الموقع ومتى انضاف</small></a>
+  <a class="card wn" href="/plan/"><div class="ic">🎯</div><h2>خطة الفاينل</h2><small>جدول مرن لكل اختباراتك يتعدل حسب وقتك وضغطك</small></a>
+  <a class="card" href="https://script.google.com/macros/s/AKfycbyxzMn1Rvux5AB3wNPuMmNTazo299KeR9hr2FSA-af4hkWXHueJkLSGhsva1KTumzI/exec" target="_blank" rel="noopener"><div class="ic">🌌</div><h2>MORPH | Study Space</h2><small>العودة إلى مساحة المذاكرة التفاعلية</small></a>
+</main>
+<label class="set">شاشة البداية:
+  <select id="start">
+    <option value="menu">هذه القائمة</option>
+    <option value="study">MORPH | Study Space</option>
+  </select>
+</label>
+<section id="account" aria-live="polite">
+  <div id="acc-status">جارٍ التحقق...</div>
+  <button id="acc-google" type="button" hidden>الدخول بحساب Google</button>
+  <button id="acc-email" class="alt" type="button" hidden>الدخول بالإيميل</button>
+  <button id="acc-out" class="alt" type="button" hidden>تسجيل الخروج</button>
+  <button id="acc-sync" class="alt" type="button" hidden>فحص ومزامنة التقدم الآن</button>
+  <p id="acc-msg"></p>
+  <div id="acc-sync-out" dir="rtl" style="text-align:right;font:13px/1.7 system-ui;color:#c9bff0;margin-top:8px"></div>
+</section>
+<dialog id="acc-dialog">
+  <form id="acc-form" method="dialog" autocomplete="on">
+    <strong>الدخول بالإيميل</strong>
+    <input name="email" type="email" placeholder="الإيميل" autocomplete="email" required>
+    <input name="password" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password" required>
+    <div class="row">
+      <button id="acc-signin" type="button">دخول</button>
+      <button id="acc-signup" type="button" class="alt">حساب جديد</button>
+      <button id="acc-reset" type="button" class="alt">نسيت كلمة المرور</button>
+      <button id="acc-close" type="button" class="alt">إغلاق</button>
+    </div>
+    <p id="acc-form-msg"></p>
+  </form>
+</dialog>
+<script>
+(function () {
+  var sel = document.getElementById('start');
+  try { sel.value = localStorage.getItem('launcher:start') || 'menu'; } catch (e) {}
+  sel.addEventListener('change', function () { try { localStorage.setItem('launcher:start', sel.value); } catch (e) {} });
+})();
+</script>
+<script>window.addEventListener('load',function(){import('/shared/account-ui.js')})</script>
+<script type="module">
+import { ENTRIES, MODULES } from '/shared/whatsnew-data.js';
+import { unseenCount, currentModule } from '/shared/whatsnew-core.js';
+try { var n = unseenCount(ENTRIES, currentModule(MODULES), localStorage.getItem('launcher:wn-seen')); var b = document.getElementById('wn-badge'); if (n) { b.textContent = n; b.hidden = false; } } catch (e) {}
+</script>
+<script type="module">import { startSiteI18n } from '/shared/site-i18n.js'; startSiteI18n();</script>
+<script src="/shared/sw-register.js" defer></script>
+<script src="/shared/anim-guard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17102e">
+<title>قائمة الإضافات الجديدة</title>
+<style>
+:root{color-scheme:dark;--bg:#17102e;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--mut:#c9bff0;--gold:#ffd76a;--day:#ffb84d;--night:#8fa6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#3a2a6e 0,#17102e 60%) fixed;color:#f4f0ff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:0 14px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+header{padding:calc(20px + env(safe-area-inset-top)) 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.back{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.lang{background:none;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 14px system-ui;cursor:pointer}
+h1{margin:14px 0 4px;font-size:clamp(26px,6vw,36px);background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;margin:12px -14px 0;padding:10px 14px;background:rgba(23,16,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font:600 14px system-ui;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#2a1f4d;border-color:var(--gold)}
+.chip small{opacity:.7;margin-inline-start:4px}
+.mod{margin-top:8px;display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px}
+select{background:#2a1f4d;color:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit}
+.day{position:sticky;top:96px;z-index:3;display:flex;justify-content:center;margin:22px 0 12px}
+.day span{background:#2a1f4d;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:5px 16px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.list{position:relative;padding-inline-start:26px}
+.list::before{content:"";position:absolute;inset-block:0;inset-inline-start:9px;width:2px;background:linear-gradient(var(--line),transparent)}
+.item{position:relative;margin:0 0 12px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);animation:in .35s both}
+.item::before{content:"";position:absolute;inset-inline-start:-23px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--c,#8f7ae6);box-shadow:0 0 0 4px var(--bg)}
+.item.new{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,215,106,.35),0 8px 24px rgba(255,215,106,.08)}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.tm{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#fff;direction:ltr;unicode-bidi:isolate}
+.tm svg{width:15px;height:15px}
+.tm.day svg{color:var(--day)}.tm.night svg{color:var(--night)}
+.tag{border-radius:999px;padding:2px 10px;font-weight:700;font-size:12px;background:rgba(255,255,255,.1)}
+.k-new{background:rgba(110,231,160,.18);color:#8ff0b8}.k-improve{background:rgba(143,166,255,.2);color:#b3c3ff}.k-fix{background:rgba(255,154,168,.2);color:#ffb3bd}
+.fresh{background:var(--gold);color:#2a1f4d}
+.t{margin:8px 0 0;font-size:16.5px;font-weight:700;line-height:1.5}
+.d{margin:4px 0 0;color:var(--mut);font-size:14px;line-height:1.6}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.item{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top"><a class="back" id="back" href="/?menu=1">القائمة الرئيسية</a><button class="lang" id="lang" type="button">English</button></div>
+  <h1 id="h">قائمة الإضافات الجديدة</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<div class="bar">
+  <div class="chips" id="chips" role="group"></div>
+  <div class="mod" id="modrow"></div>
+</div>
+<main id="out" aria-live="polite"></main>
+</div>
+<script type="module">
+import { ENTRIES, MODULES, APPS, KINDS } from '/shared/whatsnew-data.js';
+import { isolate } from '/shared/bidi.js';
+import { time12, dayPart, dayLabel, forModule, currentModule, groupByDay } from '/shared/whatsnew-core.js';
+const S = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let lang = S.get('launcher:wn-lang') || (/en/.test(S.get('study:mq_ui_lang_v1') || '') ? 'en' : 'ar');
+let mod = currentModule(MODULES), app = 'all';
+const lastSeen = S.get('launcher:wn-seen');
+const COL = { site: '#ffd76a', study: '#6ee7a0', ospe: '#ff9a6e' };
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const T = { ar: { h: 'قائمة الإضافات الجديدة', sub: 'كل ما أُضيف للموقع ومتى أُضيف', all: 'الكل', back: 'القائمة الرئيسية', mod: 'الموديول:', fresh: 'جديد', empty: 'لا توجد إضافات هنا بعد.', other: 'English', cur: 'الحالي', arch: 'أرشيف' }, en: { h: 'What\'s new', sub: 'Everything added to the site, and when', all: 'All', back: 'Main menu', mod: 'Module:', fresh: 'New', empty: 'Nothing added here yet.', other: 'العربية', cur: 'current', arch: 'archive' } };
+const el = (id) => document.getElementById(id);
+function render() {
+  const t = T[lang], now = new Date().toISOString();
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  el('h').textContent = t.h; el('sub').textContent = t.sub; el('back').textContent = t.back; el('lang').textContent = t.other; document.title = t.h;
+  const inMod = forModule(ENTRIES, mod);
+  const chips = el('chips'); chips.textContent = '';
+  const mk = (id, label, n) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String(app === id)); b.append(label); const s = document.createElement('small'); s.textContent = n; b.append(s); b.onclick = () => { app = id; render(); }; chips.append(b); };
+  mk('all', t.all, inMod.length);
+  for (const [id, a] of Object.entries(APPS)) { const n = inMod.filter((e) => e.app === id).length; if (n) mk(id, a[lang], n); }
+  const row = el('modrow'); row.textContent = '';
+  if (MODULES.length > 1) { row.append(t.mod); const sel = document.createElement('select'); for (const m of MODULES) { const o = document.createElement('option'); o.value = m.id; o.textContent = `${m[lang]} (${m.current ? t.cur : t.arch})`; o.selected = m.id === mod; sel.append(o); } sel.onchange = () => { mod = sel.value; app = 'all'; render(); }; row.append(sel); } else { row.append(`${t.mod} ${MODULES[0][lang]}`); }
+  const out = el('out'); out.textContent = '';
+  const shown = inMod.filter((e) => app === 'all' || e.app === app);
+  if (!shown.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = t.empty; out.append(p); return; }
+  let i = 0;
+  for (const g of groupByDay(shown)) {
+    const dh = document.createElement('div'); dh.className = 'day'; const sp = document.createElement('span'); sp.textContent = dayLabel(g.iso, now, lang); dh.append(sp); out.append(dh);
+    const list = document.createElement('div'); list.className = 'list';
+    for (const e of g.items) {
+      const isNew = !lastSeen || Date.parse(e.t) > Date.parse(lastSeen);
+      const it = document.createElement('article'); it.className = 'item' + (isNew ? ' new' : ''); it.style.setProperty('--c', COL[e.app] || '#8f7ae6'); it.style.animationDelay = Math.min(i++, 12) * 30 + 'ms';
+      const meta = document.createElement('div'); meta.className = 'meta';
+      const tm = document.createElement('span'); tm.className = 'tm ' + dayPart(e.t, 'en'); tm.innerHTML = dayPart(e.t, 'en') === 'day' ? SUN : MOON; tm.append(time12(e.t, lang)); tm.title = dayPart(e.t, lang); tm.style.direction = lang === 'en' ? 'ltr' : 'rtl';
+      meta.append(tm);
+      const ap = document.createElement('span'); ap.className = 'tag'; ap.textContent = APPS[e.app][lang]; meta.append(ap);
+      const k = document.createElement('span'); k.className = 'tag k-' + e.kind; k.textContent = KINDS[e.kind][lang]; meta.append(k);
+      if (isNew) { const f = document.createElement('span'); f.className = 'tag fresh'; f.textContent = t.fresh; meta.append(f); }
+      const h = document.createElement('h3'); h.className = 't'; h.textContent = isolate(e[lang]);
+      it.append(meta, h);
+      const d = lang === 'en' ? e.d_en : e.d_ar; if (d) { const p = document.createElement('p'); p.className = 'd'; p.textContent = isolate(d); it.append(p); }
+      list.append(it);
+    }
+    out.append(list);
+  }
+}
+el('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; S.set('launcher:wn-lang', lang); render(); };
+render();
+// بعد العرض: سجّل آخر إضافة شافها المستخدم (تبقى علامة «جديد» طوال هذه الزيارة).
+const newest = forModule(ENTRIES, currentModule(MODULES)).map((e) => e.t).sort().pop();
+if (newest) S.set('launcher:wn-seen', newest);
+</script>
+<script src="/shared/sw-register.js" defer></script>
+<script src="/shared/anim-guard.js" defer></script>
+</body>
+</html>
