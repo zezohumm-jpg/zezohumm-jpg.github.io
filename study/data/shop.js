@@ -41,4 +41,4 @@ export const SHOP = [
 ];
 
 // The permanent link of this site. Anyone who opens it always gets the newest version.
-export const SHARE_URL = 'https://script.google.com/macros/s/AKfycbyxzMn1Rvux5AB3wNPuMmNTazo299KeR9hr2FSA-af4hkWXHueJkLSGhsva1KTumzI/exec';
+export const SHARE_URL = 'https://zezohumm-jpg.github.io/morph-study-space/';
